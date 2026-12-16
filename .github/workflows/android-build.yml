@@ -60,10 +60,11 @@ jobs:
           if [ "$result" -ne 0 ]; then
             python3 - "$RUNNER_TEMP/build.log" <<'PY'
           import pathlib, sys
-          lines = pathlib.Path(sys.argv[1]).read_text(errors="replace").splitlines()[-50:]
-          for line in lines:
-              escaped = line.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-              print(f"::error::{escaped}")
+          lines = pathlib.Path(sys.argv[1]).read_text(errors="replace").splitlines()
+          start = next((i for i, line in enumerate(lines) if "What went wrong:" in line), max(0, len(lines) - 100))
+          excerpt = "\n".join(lines[start:start + 80])[-6000:]
+          escaped = excerpt.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+          print(f"::error title=Gradle build failure::{escaped}")
           PY
           fi
           exit "$result"
