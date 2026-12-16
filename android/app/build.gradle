@@ -12,7 +12,7 @@ android {
     kotlinOptions { jvmTarget = JavaVersion.VERSION_17 }
     defaultConfig {
         applicationId "com.technetsystems.tnsfitment"
-        minSdk 23
+        minSdk flutter.minSdkVersion
         targetSdk flutter.targetSdkVersion
         versionCode flutter.versionCode
         versionName flutter.versionName
